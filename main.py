@@ -9,16 +9,7 @@ import gc
 from machine import Pin, ADC, PWM
 from umqtt.simple import MQTTClient
 
-# ==============================
-# KONFIGURASI WIFI
-# ==============================
-
-WIFI_SSID = "Jheys_Cya"
-WIFI_PASSWORD = "JheysPrd"
-
-# ==============================
-# KONFIGURASI MQTT
-# ==============================
+from config import WIFI_SSID, WIFI_PASSWORD
 
 MQTT_BROKER = "broker.emqx.io"
 MQTT_PORT = 1883
@@ -63,8 +54,8 @@ echo = Pin(18, Pin.IN)
 led = Pin(2, Pin.OUT)
 
 buzzer = PWM(Pin(19))
-buzzer.freq(2000)
-buzzer.duty(0)
+buzzer.freq(1000)
+buzzer.duty(500)
 
 # Kalibrasi sensor soil moisture
 DRY_RAW = 3000
